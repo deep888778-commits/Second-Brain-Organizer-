@@ -1,36 +1,34 @@
 # Second Brain Organizer
 
-一个 Codex Skill，用来把 Apple Notes、Obsidian、浏览器收藏、本机文件、视频收藏、文章收藏、Reminder 和 Calendar 等散乱资料，整理成按使用领域分类、可复检、可复用的个人第二大脑。
+把 Apple Notes、Obsidian、浏览器收藏、本机文档、视频收藏、文章收藏和任务清单，整理成一个按使用领域分类、可复检、可复用的个人第二大脑。
 
-## 它解决什么
-
-很多人的资料不是没有价值，而是散在不同地方：
+核心目标只有三个：
 
 ```text
-Apple Notes
-Obsidian
-浏览器收藏
-B 站 / YouTube 收藏
-微信公众号收藏
-本机文档
-Downloads
-Reminder
-Calendar
+1. 保存分类知识
+2. 沉淀重复工作流
+3. 梳理当前工作重心
 ```
 
-这个 Skill 的目标是帮助你把这些输入整理成：
+## 适合谁
+
+适合资料很多但已经失控的人：
 
 ```text
-1. 分类知识
-2. 可复用工作流
-3. 当前任务和工作重心
+Apple Notes 里有想法
+Obsidian 里有旧知识库
+浏览器和视频收藏里有大量待看资料
+本机文件夹里有项目、截图、文档
+Reminder / Calendar 里有执行任务
 ```
+
+这个 skill 不追求一次性导入所有东西。它先帮你建立稳定分类，再逐个来源整理。
 
 ## 核心原则
 
-按未来怎么用来分类，而不是按资料来自哪里分类。
+最终按“未来怎么用”分类，不按“资料来自哪里”分类。
 
-不要最终整理成：
+不要把最终结果整理成：
 
 ```text
 AppleNotes/
@@ -39,20 +37,22 @@ Bookmarks/
 LocalFiles/
 ```
 
-而是整理成：
+应该整理成：
 
 ```text
-20_Areas/Health/
-20_Areas/Work/
-20_Areas/Finance/
-20_Areas/Life/
+20_Areas/
+├── Health/
+├── Work/
+├── Finance/
+├── Life/
+└── ...
 ```
 
 来源可以记录在文档里，但不应该成为最终浏览路径。
 
-## 推荐目录
+## 推荐结构
 
-最小结构：
+最小顶层结构：
 
 ```text
 00_Inbox/
@@ -60,7 +60,7 @@ LocalFiles/
 90_Archive/
 ```
 
-每个领域：
+每个领域建议保持简单：
 
 ```text
 AreaName/
@@ -70,63 +70,117 @@ AreaName/
 └── Archive/
 ```
 
-## 工作流
+## 快速开始
 
-```text
-1. 先定义这个第二大脑最终要解决什么
-2. 列出所有资料来源
-3. 一次只处理一个来源或一个领域
-4. 去掉明显无用内容
-5. 去重
-6. 按使用领域分类
-7. 合并成一个当前最好的答案
-8. 给用户人工复检入口
-9. 成熟领域沉淀成个人顾问或 skill
-10. 最后再对齐 Reminder / Calendar
-```
+### 1. 安装或复制 skill
 
-## 安装方式
+把本仓库放到你的 Codex skills 目录，或用支持 GitHub repo 的 skill 安装方式安装。
 
-这个仓库的核心文件是：
+仓库的核心文件是：
 
 ```text
 SKILL.md
 ```
 
-把仓库安装或复制到你的 Codex skills 目录后，即可在整理个人知识库时触发使用。
+### 2. 先盘点资料来源
 
-## 适合的触发场景
+如果还没有目录，可以先创建一个最小工作区：
 
-你可以这样问：
+```bash
+python3 scripts/init_workspace.py ~/SecondBrain --area Personal --area Work --area Finance --area Life
+```
+
+可以先用脚本扫描本机文件夹：
+
+```bash
+python3 scripts/scan_sources.py ~/Documents ~/Downloads --max-depth 2 --limit 80 > source-inventory.md
+```
+
+脚本只读目录，不移动、不删除文件。
+
+### 3. 让 Codex 开始整理
+
+示例提示词：
 
 ```text
-帮我把 Apple Notes 和 Obsidian 整理成第二大脑。
-我有浏览器收藏、本机文档和一些笔记，应该怎么分类？
-清理这个领域文件夹，告诉我哪些应该合并、归档或移动。
-我在工作文件夹里发现了护肤资料，应该怎么处理？
-给我一个人工复检清单，确认这个领域是否真的可用。
+Use $second-brain-organizer to help me organize Apple Notes and Obsidian into a domain-based second brain.
+```
+
+或中文：
+
+```text
+使用 $second-brain-organizer，帮我把 Apple Notes、Obsidian 和本机文档整理成按领域使用的第二大脑。
+```
+
+## 工作流
+
+```text
+1. 定义第二大脑最终用途
+2. 列出所有资料来源
+3. 先做来源盘点，不急着导入
+4. 一次只处理一个来源或一个领域
+5. 删除明显无用内容
+6. 按正文去重
+7. 按使用领域分类
+8. 合并成一个当前最好的答案
+9. 给用户人工复检入口
+10. 稳定领域再沉淀成顾问、skill 或任务提醒
+```
+
+## 仓库结构
+
+```text
+SKILL.md
+README.md
+agents/openai.yaml
+references/
+  workflow.md
+  classification-principles.md
+templates/
+  source-inventory.md
+  area-review.md
+  area-readme.md
+  tasks.md
+examples/
+  apple-notes-obsidian-local-files.md
+scripts/
+  init_workspace.py
+  scan_sources.py
+```
+
+## 能做到什么
+
+```text
+能做：创建基础目录、扫描本机文件、给分类建议、去重、合并当前最佳答案、生成复检入口
+不能自动保证：外部 App 导出、私人账号授权、用户价值判断、未经确认的删除
+```
+
+## 什么时候算整理好
+
+不要直接说“完成”。使用三种状态：
+
+```text
+Codex 自检通过
+等待用户复检
+用户确认通过
+```
+
+每次交付都应该说明：
+
+```text
+自检做了什么
+用户应该检查哪个文件或目录
+用户应该按哪些问题检查
 ```
 
 ## 重要边界
 
 ```text
-不要未经确认删除用户文件。
-不要把资料来源当成最终目录。
-不要为了保留信息，把多个冲突版本都放在活跃区。
-不要每发现跨领域资料就打断当前整理。
-不要过早导入 Reminder / Calendar 全量任务。
+不要未经确认删除用户文件
+不要把资料来源当成最终目录
+不要把多个冲突版本都放在活跃区
+不要因为跨领域资料打断当前领域
+不要过早导入 Reminder / Calendar 全量任务
 ```
 
-## 状态判断
-
-不要直接说“完成”。
-
-使用三种状态：
-
-```text
-Codex self-check passed
-Waiting for user review
-User confirmed
-```
-
-只有用户复检确认后，一个领域才算真正完成。
+Reminder 和 Calendar 应该在知识结构稳定后再接入。文档负责判断和上下文，Reminder 负责执行动作，Calendar 负责固定时间事件。
